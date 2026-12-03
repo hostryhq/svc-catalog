@@ -41,6 +41,21 @@ func (e CatalogStatus) Valid() bool {
 	}
 }
 
+// Defines values for ExceptionReason.
+const (
+	Missing ExceptionReason = "missing"
+)
+
+// Valid indicates whether the value is a known member of the ExceptionReason enum.
+func (e ExceptionReason) Valid() bool {
+	switch e {
+	case Missing:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ExceptionSeverity.
 const (
 	High    ExceptionSeverity = "high"
@@ -565,6 +580,11 @@ type Exception struct {
 	// Example: {"paid_paise":168000,"total_paise":84000}
 	Params *map[string]any `json:"params,omitempty"`
 
+	// Reason Why the detector fired, when a kind has more than one cause. `missing`: the approval or document the subject needed never arrived (for example the approval a re-bill past its allowance cites). Absent when the kind has a single cause.
+	//
+	// Example: missing
+	Reason *ExceptionReason `json:"reason,omitempty"`
+
 	// ResolvedAt RFC 3339 instant in UTC.
 	//
 	// Example: 2026-11-24T13:05:11.120Z
@@ -595,6 +615,11 @@ type Exception struct {
 	// Example: bill
 	SubjectKind string `json:"subject_kind"`
 }
+
+// ExceptionReason Why the detector fired, when a kind has more than one cause. `missing`: the approval or document the subject needed never arrived (for example the approval a re-bill past its allowance cites). Absent when the kind has a single cause.
+//
+// Example: missing
+type ExceptionReason string
 
 // ExceptionPage defines model for ExceptionPage.
 type ExceptionPage struct {

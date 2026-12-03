@@ -267,8 +267,6 @@ func (s *Service) publish(ctx context.Context, tx repository.Tx, e events.Envelo
 
 // ---- small helpers shared by the files of this package ----
 
-func itoa(n int) string { return strconv.Itoa(n) }
-
 func lower(s string) string { return strings.ToLower(strings.TrimSpace(s)) }
 
 func now(s *Service) time.Time { return s.clock.Now().UTC() }

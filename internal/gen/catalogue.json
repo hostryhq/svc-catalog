@@ -109,6 +109,12 @@
     "owner_grant": true
   },
   {
+    "name": "device.recover",
+    "owner": "identity",
+    "strong_only": true,
+    "owner_grant": true
+  },
+  {
     "name": "device.revoke",
     "owner": "identity",
     "sensitive": true,
@@ -454,6 +460,18 @@
     "owner": "identity"
   },
   {
+    "name": "device.directory.read",
+    "owner": "identity"
+  },
+  {
+    "name": "entitlement.directory.read",
+    "owner": "tenancy"
+  },
+  {
+    "name": "series.directory.read",
+    "owner": "tenancy"
+  },
+  {
     "name": "series.issue",
     "owner": "tenancy"
   },
@@ -614,6 +632,10 @@
   },
   {
     "name": "sync.emit",
+    "owner": "sync"
+  },
+  {
+    "name": "sync.pii.erase",
     "owner": "sync"
   }
 ]
