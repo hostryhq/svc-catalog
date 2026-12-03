@@ -79,8 +79,10 @@ fields:
     type: string
     required: false
     policy: immutable
+    pii: true
     max_length: 15
-    description: Guest GSTIN.
+    description: 'Guest GSTIN, copied from the check at finalisation. Personal data (a sole proprietor GSTIN identifies a person):
+      travels in the pii object of the op, is served to same-outlet pos, waiter, personal and hub devices and never to a kds (ADR-0014 A3.1), and is erased by sync.pii.erase; the printed invoice and the tax totals are untouched.'
   business_date:
     type: date
     required: true
@@ -245,5 +247,6 @@ detectors:
 written_by_intents:
 - bill.finalize
 - bill.rebill
+- bill.rebill.approved
 - bill.manual_entry
 notes: 'id: client UUIDv7, except source_kind manual_book, where it is uuidv5 "bill|{series_code}|{financial_year}|{number}".'

@@ -40,8 +40,8 @@ func (s *Service) ApplyEvent(ctx context.Context, tx repository.Tx, env events.E
 		}
 		return s.ApplyOp(ctx, tx, op)
 	}
-	switch {
-	case env.Type == EventOutletCreated || env.Type == EventOutletUpdated:
+	switch env.Type {
+	case EventOutletCreated, EventOutletUpdated:
 		var d struct {
 			OutletID ids.ID `json:"outlet_id"`
 			BrandID  ids.ID `json:"brand_id"`

@@ -172,7 +172,7 @@ func (s *Service) buildPlan(ctx context.Context, tx repository.Tx, brand ids.ID,
 				diff  bool
 			}{
 				{"category", lower(g.first.category) != lower(r.category)}, {"item name", lower(g.first.name) != lower(r.name)},
-				{"veg mark", veg1 != veg2}, {"station", strings.ToUpper(g.first.station) != strings.ToUpper(r.station)},
+				{"veg mark", veg1 != veg2}, {"station", !strings.EqualFold(g.first.station, r.station)},
 			} {
 				if c.diff {
 					errs = append(errs, model.ImportRowError{Row: r.n, Field: c.field, Code: ErrItemConflict})

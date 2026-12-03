@@ -128,9 +128,8 @@ func (w World) StationY() ids.ID { return w.id("5231") }
 func (w World) FloorY() ids.ID   { return w.id("5251") }
 
 type seq struct {
-	n    int64
-	hlc  uint64
-	last string
+	n   int64
+	hlc uint64
 }
 
 func (s *seq) op(tenant ids.ID, stream string, muts ...gsync.Mut) *gsync.Op {
